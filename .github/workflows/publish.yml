@@ -28,7 +28,7 @@ jobs:
   build:
     permissions:
       contents: read
-    uses: cpp-linter/.github/.github/workflows/source-wheels.yml@claude/project-thread-9eq513
+    uses: cpp-linter/.github/.github/workflows/source-wheels.yml@main
     with:
       version-file: clang-include-cleaner_version.txt
       package-dir: clang_include_cleaner
