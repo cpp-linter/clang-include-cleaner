@@ -2,7 +2,8 @@ name: Test
 
 # Builds one wheel on pull requests that change how the wheel is built, so a
 # build failure shows up before a release instead of during it. publish.yml
-# builds every platform when a version is tagged.
+# builds every platform when a version is tagged; running this workflow by
+# hand with "all-platforms" builds them all without releasing anything.
 
 on:
   pull_request:
@@ -14,6 +15,11 @@ on:
       - 'test/**'
       - '.github/workflows/test.yml'
   workflow_dispatch:
+    inputs:
+      all-platforms:
+        description: Build and test every platform that a release builds
+        type: boolean
+        default: false
 
 permissions: {}
 
@@ -22,32 +28,16 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  build-wheel:
-    name: Build and test a wheel (manylinux x86_64)
-    runs-on: ubuntu-latest
+  build:
     permissions:
       contents: read
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-
-      - name: Build wheel
-        uses: pypa/cibuildwheel@b9e566a2b284570af229f6c2a33673410d0389a3 # v4.3.4
-        env:
-          CIBW_ARCHS: "x86_64"
-          # The same settings as publish.yml: one Python version, because the
-          # wheel does not depend on Python, and no tests inside the container.
-          CIBW_BUILD: "cp311-manylinux*"
-          CIBW_TEST_SKIP: "*linux*"
-
-      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
-        with:
-          python-version: '3.13'
-
-      - name: Test the wheel
-        run: |
-          # Remove the source package so the tests import the installed wheel.
-          rm -r clang_include_cleaner
-          python -m pip install wheelhouse/*.whl pytest
-          python -m pytest
+    uses: cpp-linter/.github/.github/workflows/source-wheels.yml@claude/project-thread-9eq513
+    with:
+      version-file: clang-include-cleaner_version.txt
+      package-dir: clang_include_cleaner
+      # Empty means every platform a release builds.
+      platforms: >-
+        ${{ !inputs.all-platforms
+          && '[{"os": "ubuntu-latest", "platform": "manylinux", "arch": "x86_64"}]'
+          || '' }}
+      sdist: ${{ inputs.all-platforms == true }}
