@@ -24,6 +24,6 @@ jobs:
       contents: write # release drafts and releases, update branches
       issues: write # stale issues
       pull-requests: write # labels, update pull requests
-    uses: cpp-linter/wheels/.github/workflows/wheel-automation.yml@claude/project-thread-9eq513
+    uses: cpp-linter/wheels/.github/workflows/wheel-automation.yml@main
     secrets:
       RELEASE_APP_PRIVATE_KEY: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}

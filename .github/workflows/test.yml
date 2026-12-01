@@ -34,6 +34,6 @@ jobs:
   wheels:
     permissions:
       contents: read
-    uses: cpp-linter/wheels/.github/workflows/binary-wheels.yml@claude/project-thread-9eq513
+    uses: cpp-linter/wheels/.github/workflows/binary-wheels.yml@main
     with:
       versions: ${{ inputs.versions }}

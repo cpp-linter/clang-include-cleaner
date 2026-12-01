@@ -1,5 +1,5 @@
 [build-system]
-requires = ["hatchling>=1.27", "hatch-prebuilt @ git+https://github.com/cpp-linter/wheels@claude/project-thread-9eq513#subdirectory=hatch-prebuilt"]
+requires = ["hatchling>=1.27", "hatch-prebuilt>=0.3,<1"]
 build-backend = "hatchling.build"
 
 [project]
@@ -34,7 +34,7 @@ Source = "https://github.com/cpp-linter/clang-include-cleaner-wheel"
 Issues = "https://github.com/cpp-linter/clang-include-cleaner-wheel/issues"
 
 [dependency-groups]
-build = ["build", "hatch-prebuilt @ git+https://github.com/cpp-linter/wheels@claude/project-thread-9eq513#subdirectory=hatch-prebuilt"]
+build = ["build", "hatch-prebuilt>=0.3,<1"]
 dev = [{ include-group = "build" }, "pre-commit"]
 
 # hatch-prebuilt sets the version, downloads the binary and the headers and
