@@ -1,5 +1,5 @@
 [build-system]
-requires = ["hatchling>=1.27", "hatch-prebuilt @ git+https://github.com/cpp-linter/hatch-prebuilt@claude/project-thread-9eq513"]
+requires = ["hatchling>=1.27", "hatch-prebuilt>=0.2,<1"]
 build-backend = "hatchling.build"
 
 [project]
@@ -34,7 +34,7 @@ Source = "https://github.com/cpp-linter/clang-include-cleaner"
 Issues = "https://github.com/cpp-linter/clang-include-cleaner/issues"
 
 [dependency-groups]
-build = ["build", "hatch-prebuilt @ git+https://github.com/cpp-linter/hatch-prebuilt@claude/project-thread-9eq513"]
+build = ["build", "hatch-prebuilt>=0.2,<1"]
 dev = [{ include-group = "build" }, "pre-commit"]
 
 # hatch_build.py (with hatch-prebuilt) sets the version, downloads and
