@@ -49,9 +49,10 @@ Run `clang-include-cleaner --help` for all options. The clang-tidy check
 [misc-include-cleaner](https://clang.llvm.org/extra/clang-tidy/checks/misc/include-cleaner.html)
 runs the same analysis.
 
-`clang-include-cleaner` is installed straight into the environment's `bin/` (`Scripts\` on
-Windows), with no Python wrapper in between, and clang's builtin headers (`stddef.h` and the like)
-next to it in `lib/clang/<major>/include`, where the tool finds them.
+The wheel keeps the `clang-include-cleaner` executable and clang's builtin headers (`stddef.h` and
+the like) together in its package, where the tool finds the headers, and a small `clang-include-cleaner`
+command starts it. This works however you install it, including `uv tool install` and
+`pip install --user` on Windows.
 
 ## Supported platforms
 

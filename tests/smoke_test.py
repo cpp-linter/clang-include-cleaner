@@ -4,7 +4,12 @@ Run it with the Python of the environment the wheel was installed into:
 
     python tests/smoke_test.py --version 23.1.6
 
-It checks that `clang-include-cleaner` on PATH is the binary from this
+or, for an installation outside an environment such as `uv tool install` or
+`pip install --user`, with the directory the command was installed into:
+
+    python tests/smoke_test.py --version 23.1.6 --bin ~/.local/bin
+
+It checks that `clang-include-cleaner` on PATH is the command from this
 environment and reports the expected LLVM version, then runs it on a small
 file that includes one unused header and one builtin header (<stddef.h>,
 which only resolves when the tool finds the clang headers from the wheel).
@@ -45,9 +50,10 @@ def run(*cmd: str, cwd: Path | None = None) -> str:
     return result.stdout + result.stderr
 
 
-def check_installed(llvm: str) -> str:
-    """Return the path of the tool, after checking it is this environment's."""
-    scripts = Path(sysconfig.get_path("scripts"))
+def check_installed(llvm: str, bin_dir: str | None) -> str:
+    """Return the path of the tool, after checking it is the one in bin_dir
+    (default: this environment's scripts directory)."""
+    scripts = Path(bin_dir or sysconfig.get_path("scripts"))
     expected = scripts / (f"{TOOL}.exe" if WINDOWS else TOOL)
     found = shutil.which(TOOL, path=str(scripts) + os.pathsep + os.environ["PATH"])
     if (
@@ -79,10 +85,11 @@ def check_unused_include(tool: str, work: Path) -> None:
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--version", required=True, help="wheel or LLVM version")
+    parser.add_argument("--bin", help="the directory the command was installed into")
     args = parser.parse_args()
 
     llvm = ".".join(args.version.split(".")[:3])
-    tool = check_installed(llvm)
+    tool = check_installed(llvm, args.bin)
     with tempfile.TemporaryDirectory() as tmp:
         check_unused_include(tool, Path(tmp))
     return 0

@@ -1,5 +1,5 @@
 [build-system]
-requires = ["hatchling>=1.27", "hatch-prebuilt>=0.1,<1"]
+requires = ["hatchling>=1.27", "hatch-prebuilt @ git+https://github.com/cpp-linter/hatch-prebuilt@claude/project-thread-9eq513"]
 build-backend = "hatchling.build"
 
 [project]
@@ -23,7 +23,8 @@ classifiers = [
     "Topic :: Software Development :: Quality Assurance",
 ]
 # The version is the LLVM version, from llvm_version.txt (see hatch_build.py).
-dynamic = ["version"]
+# The console script that starts the tool comes from hatch_build.py too.
+dynamic = ["version", "scripts"]
 
 [project.urls]
 Documentation = "https://clangd.llvm.org/design/include-cleaner"
@@ -33,7 +34,7 @@ Source = "https://github.com/cpp-linter/clang-include-cleaner"
 Issues = "https://github.com/cpp-linter/clang-include-cleaner/issues"
 
 [dependency-groups]
-build = ["build", "hatch-prebuilt>=0.1,<1"]
+build = ["build", "hatch-prebuilt @ git+https://github.com/cpp-linter/hatch-prebuilt@claude/project-thread-9eq513"]
 dev = [{ include-group = "build" }, "pre-commit"]
 
 # hatch_build.py (with hatch-prebuilt) sets the version, downloads and
