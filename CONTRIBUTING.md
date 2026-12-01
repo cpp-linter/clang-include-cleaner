@@ -1,14 +1,14 @@
 # Contributing
 
 Thanks for your interest in contributing to `clang-include-cleaner`! Open an
-[issue](https://github.com/cpp-linter/clang-include-cleaner/issues), start a discussion in
+[issue](https://github.com/cpp-linter/clang-include-cleaner-wheel/issues), start a discussion in
 [cpp-linter Discussions](https://github.com/orgs/cpp-linter/discussions), or submit a pull
 request. For changes to the tool itself, see the [LLVM project](https://github.com/llvm/llvm-project).
 
 ## Setup
 
 ```bash
-git clone https://github.com/cpp-linter/clang-include-cleaner.git
+git clone https://github.com/cpp-linter/clang-include-cleaner-wheel.git
 cd clang-include-cleaner
 python -m pip install --group dev   # pip 25.1 or later
 pre-commit install

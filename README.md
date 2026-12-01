@@ -1,7 +1,7 @@
 # clang-include-cleaner
 
 [![PyPI](https://img.shields.io/pypi/v/clang-include-cleaner?labelColor=454a63&color=007ec6)](https://pypi.org/project/clang-include-cleaner/)
-[![ci](https://img.shields.io/github/actions/workflow/status/cpp-linter/clang-include-cleaner/test.yml?branch=main&label=ci&labelColor=454a63)](https://github.com/cpp-linter/clang-include-cleaner/actions/workflows/test.yml)
+[![ci](https://img.shields.io/github/actions/workflow/status/cpp-linter/clang-include-cleaner-wheel/test.yml?branch=main&label=ci&labelColor=454a63)](https://github.com/cpp-linter/clang-include-cleaner-wheel/actions/workflows/test.yml)
 [![part of cpp-linter](https://img.shields.io/badge/part%20of-cpp--linter-ffc20a?labelColor=454a63)](https://cpp-linter.github.io/)
 
 `clang-include-cleaner`, the LLVM tool that finds unused and missing `#include` directives in C
@@ -84,14 +84,14 @@ This is not an official LLVM project, so report problems with the tool itself
 
 ## Contributing
 
-See the [contributing guide](https://github.com/cpp-linter/clang-include-cleaner/blob/main/CONTRIBUTING.md)
-and [open an issue](https://github.com/cpp-linter/clang-include-cleaner/issues) for packaging bugs
+See the [contributing guide](https://github.com/cpp-linter/clang-include-cleaner-wheel/blob/main/CONTRIBUTING.md)
+and [open an issue](https://github.com/cpp-linter/clang-include-cleaner-wheel/issues) for packaging bugs
 and feature requests.
 
 ## License
 
 The build scripts and workflows in this repository are released under the
-[Apache License 2.0](https://github.com/cpp-linter/clang-include-cleaner/blob/main/LICENSE.md).
+[Apache License 2.0](https://github.com/cpp-linter/clang-include-cleaner-wheel/blob/main/LICENSE.md).
 LLVM, and so the wheels, are under the
 [Apache License 2.0 with LLVM Exceptions](https://llvm.org/LICENSE.txt); the wheels carry its
 license file.
