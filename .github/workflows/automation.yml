@@ -1,10 +1,10 @@
 name: Automation
 
 # Everything besides the wheels themselves, from wheel-automation.yml in
-# cpp-linter/.github: pre-commit and labels on pull requests, the release on
+# cpp-linter/wheels: pre-commit and labels on pull requests, the release on
 # main (merging a new llvm_version.txt releases it), and every day a pull
 # request for a new LLVM release of the static binaries, which merges itself
-# once the tests pass. See https://github.com/cpp-linter/.github/tree/main/runbooks.
+# once the tests pass. See https://github.com/cpp-linter/wheels/tree/main/runbooks.
 
 on:
   push:
@@ -24,6 +24,6 @@ jobs:
       contents: write # release drafts and releases, update branches
       issues: write # stale issues
       pull-requests: write # labels, update pull requests
-    uses: cpp-linter/.github/.github/workflows/wheel-automation.yml@claude/project-thread-9eq513
+    uses: cpp-linter/wheels/.github/workflows/wheel-automation.yml@claude/project-thread-9eq513
     secrets:
       RELEASE_APP_PRIVATE_KEY: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}

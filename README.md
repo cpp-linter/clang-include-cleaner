@@ -86,7 +86,7 @@ This is not an official LLVM project, so report problems with the tool itself
 
 [Open an issue](https://github.com/cpp-linter/clang-include-cleaner-wheel/issues) for packaging bugs
 and feature requests. The [contributing guide](https://github.com/cpp-linter/.github/blob/main/CONTRIBUTING.md)
-covers setup and code style, and the [wheel runbooks](https://github.com/cpp-linter/.github/tree/main/runbooks)
+covers setup and code style, and the [wheel runbooks](https://github.com/cpp-linter/wheels/tree/main/runbooks)
 how the wheels are built and released: a bot releases every new LLVM version on its own.
 
 ## License

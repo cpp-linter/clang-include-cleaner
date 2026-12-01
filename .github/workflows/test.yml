@@ -1,7 +1,7 @@
 name: Test
 
 # Build the wheels from the static binaries, then install and test them on
-# every supported platform, with binary-wheels.yml in cpp-linter/.github; the
+# every supported platform, with binary-wheels.yml in cpp-linter/wheels; the
 # recipe in pyproject.toml tells it the rest. publish.yml calls this workflow
 # before it uploads anything.
 
@@ -34,6 +34,6 @@ jobs:
   wheels:
     permissions:
       contents: read
-    uses: cpp-linter/.github/.github/workflows/binary-wheels.yml@claude/project-thread-9eq513
+    uses: cpp-linter/wheels/.github/workflows/binary-wheels.yml@claude/project-thread-9eq513
     with:
       versions: ${{ inputs.versions }}
