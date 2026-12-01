@@ -1,43 +1,51 @@
 name: Test
 
-# Builds one wheel on pull requests that change how the wheel is built, so a
-# build failure shows up before a release instead of during it. publish.yml
-# builds every platform when a version is tagged; running this workflow by
-# hand with "all-platforms" builds them all without releasing anything.
+# Build the wheels from the static binaries, then install and test them on
+# every supported platform. The steps are shared with the other binary wheel
+# repositories in cpp-linter/.github; this file only says what is specific to
+# clang-include-cleaner. publish.yml calls this workflow before it uploads
+# anything.
 
 on:
+  push:
+    branches: [main]
   pull_request:
-    paths:
-      - 'CMakeLists.txt'
-      - 'pyproject.toml'
-      - 'clang-include-cleaner_version.txt'
-      - 'clang_include_cleaner/**'
-      - 'test/**'
-      - '.github/workflows/test.yml'
+    branches: [main]
   workflow_dispatch:
     inputs:
-      all-platforms:
-        description: Build and test every platform that a release builds
-        type: boolean
-        default: false
+      versions:
+        description: "Wheel versions to build, e.g. '21.1.8 22.1.8' (default: llvm_version.txt)"
+        required: false
+        default: ""
+  workflow_call:
+    inputs:
+      versions:
+        description: "Wheel versions to build (default: llvm_version.txt)"
+        type: string
+        required: false
+        default: ""
+    outputs:
+      versions:
+        description: The wheel versions that were built, separated by spaces
+        value: ${{ jobs.wheels.outputs.versions }}
 
 permissions: {}
 
-concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
-
 jobs:
-  build:
+  wheels:
     permissions:
       contents: read
-    uses: cpp-linter/.github/.github/workflows/source-wheels.yml@main
+    uses: cpp-linter/.github/.github/workflows/binary-wheels.yml@main
     with:
-      version-file: clang-include-cleaner_version.txt
-      package-dir: clang_include_cleaner
-      # Empty means every platform a release builds.
-      platforms: >-
-        ${{ !inputs.all-platforms
-          && '[{"os": "ubuntu-latest", "platform": "manylinux", "arch": "x86_64"}]'
-          || '' }}
-      sdist: ${{ inputs.all-platforms == true }}
+      package: clang-include-cleaner
+      version-file: llvm_version.txt
+      versions: ${{ inputs.versions }}
+      version-variable: LLVM_VERSION
+      platform-variable: LLVM_PLATFORM
+      uv-targets: >-
+        x86_64-manylinux_2_17 aarch64-manylinux_2_17
+        x86_64-unknown-linux-musl aarch64-unknown-linux-musl
+        x86_64-apple-darwin aarch64-apple-darwin
+        x86_64-pc-windows-msvc aarch64-pc-windows-msvc
+      # The x86_64 macOS binaries declare macOS 15.
+      macosx-deployment-target: "15.0"
